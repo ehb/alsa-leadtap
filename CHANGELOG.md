@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Documentation only, no change to the plugin or the add-on's behaviour.
+- Runs on LibreELEC 13 (Kodi 22) on the same Raspberry Pi 4B: second room and WLED copy at the
+  same offsets as on LibreELEC 12, also with alsa-lib 1.2.16.1 (a LibreELEC 13 nightly).
+
 ## 0.1.2
 
 - The plugin now offers exactly the sample rates the slave supports. A slave with fixed rates

@@ -208,7 +208,8 @@ wled-audiosync, cleanup, the build script's architecture check); it needs Linux 
 ## Status
 
 Early. Besides the selftest against a simulated slave (see above) it has run on one
-machine, a Raspberry Pi 4B with LibreELEC 12.2.1 (alsa-lib 1.2.11) and Kodi 21:
+machine, a Raspberry Pi 4B, first with LibreELEC 12.2.1 (alsa-lib 1.2.11) and Kodi 21, since
+then with LibreELEC 13 (see the last point):
 
 - In front of an S/PDIF sound card whose driver has its own DMA ring beyond the ALSA buffer
   (the kernel driver of rpi-gpio-spdif 0.1.0, as before the switch to the plugin):
@@ -225,9 +226,13 @@ machine, a Raspberry Pi 4B with LibreELEC 12.2.1 (alsa-lib 1.2.11) and Kodi 21:
 - In front of the device `hdmi_bmc` of rpi-gpio-spdif 0.2.0 (the default slave, `extra_ms` 80):
   radio and video in Kodi, a video with flash and click stayed lip-synchronous by eye, the second
   room measured 20 to 24 ms early, no dropouts in the copy.
+- LibreELEC 13 (Kodi 22) on the same Pi, in front of `hdmi_bmc`: on beta 1 the second room
+  measured 19 and 25 ms early (two runs), and the WLED packets (wled-audiosync) came 24 ms after
+  the click at the second room's microphone (median of 12), close to the values on LibreELEC 12;
+  it also runs on a LibreELEC 13 nightly with alsa-lib 1.2.16.1.
 
-Not tested: USB and `dmix` slaves, Kodi on HDMI, other alsa-lib versions than 1.2.8 (selftest)
-and 1.2.11, runs longer than about two hours.
+Not tested: USB and `dmix` slaves, Kodi on HDMI, other alsa-lib versions than 1.2.8 (selftest),
+1.2.11 and 1.2.16.1, runs longer than about two hours.
 
 ## License
 
